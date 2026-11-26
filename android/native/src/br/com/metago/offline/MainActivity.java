@@ -1,4 +1,4 @@
-package br.com.rotago.offline;
+package br.com.metago.offline;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -53,7 +53,7 @@ public final class MainActivity extends Activity {
   settings.setBlockNetworkLoads(true);
   WebView.setWebContentsDebuggingEnabled(false);
   android.webkit.CookieManager.getInstance().setAcceptCookie(false);
-  web.addJavascriptInterface(new BackupBridge(),"RotaGoNative");
+  web.addJavascriptInterface(new BackupBridge(),"MetaGoNative");
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){return !local(request.getUrl());}
    @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
@@ -83,8 +83,8 @@ public final class MainActivity extends Activity {
     try{startActivityForResult(intent,PICK_FILE);}catch(Exception e){pendingFiles.onReceiveValue(null);pendingFiles=null;message("Não foi possível abrir o seletor de arquivos.");}
     return true;
    }
-   @Override public boolean onJsAlert(WebView view,String url,String message,android.webkit.JsResult result){new AlertDialog.Builder(MainActivity.this).setTitle("RotaGo").setMessage(message).setPositiveButton("OK",(d,w)->result.confirm()).setOnCancelListener(d->result.cancel()).show();return true;}
-   @Override public boolean onJsConfirm(WebView view,String url,String message,android.webkit.JsResult result){new AlertDialog.Builder(MainActivity.this).setTitle("RotaGo").setMessage(message).setPositiveButton("Continuar",(d,w)->result.confirm()).setNegativeButton("Cancelar",(d,w)->result.cancel()).setOnCancelListener(d->result.cancel()).show();return true;}
+   @Override public boolean onJsAlert(WebView view,String url,String message,android.webkit.JsResult result){new AlertDialog.Builder(MainActivity.this).setTitle("MetaGo").setMessage(message).setPositiveButton("OK",(d,w)->result.confirm()).setOnCancelListener(d->result.cancel()).show();return true;}
+   @Override public boolean onJsConfirm(WebView view,String url,String message,android.webkit.JsResult result){new AlertDialog.Builder(MainActivity.this).setTitle("MetaGo").setMessage(message).setPositiveButton("Continuar",(d,w)->result.confirm()).setNegativeButton("Cancelar",(d,w)->result.cancel()).setOnCancelListener(d->result.cancel()).show();return true;}
   });
   web.loadUrl(ORIGIN+"/index.html");
  }
@@ -102,7 +102,7 @@ public final class MainActivity extends Activity {
     Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT);
     intent.addCategory(Intent.CATEGORY_OPENABLE);
     intent.setType("application/json");
-    intent.putExtra(Intent.EXTRA_TITLE,filename!=null&&filename.matches("RotaGo-backup-[0-9-]+\\.json")?filename:"RotaGo-backup.json");
+    intent.putExtra(Intent.EXTRA_TITLE,filename!=null&&filename.matches("MetaGo-backup-[0-9-]+\\.json")?filename:"MetaGo-backup.json");
     try{startActivityForResult(intent,SAVE_FILE);}catch(Exception e){backupToSave=null;message("Não foi possível abrir o local de destino.");}
    });
   }
@@ -112,8 +112,8 @@ public final class MainActivity extends Activity {
   if(requestCode==PICK_FILE&&pendingFiles!=null){pendingFiles.onReceiveValue(resultCode==RESULT_OK&&data!=null&&data.getData()!=null?new Uri[]{data.getData()}:null);pendingFiles=null;}
   if(requestCode==SAVE_FILE){String content=backupToSave;backupToSave=null;if(resultCode==RESULT_OK&&data!=null&&data.getData()!=null&&content!=null){try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){if(out==null)throw new Exception("Unavailable destination");out.write(content.getBytes(StandardCharsets.UTF_8));message("Backup salvo. Guarde-o em um local seguro.");}catch(Exception e){message("Não foi possível salvar o backup.");}}}
  }
- @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Fechar RotaGo?").setMessage("Seus registros salvos continuarão neste celular.").setPositiveButton("Fechar",(d,w)->finish()).setNegativeButton("Continuar",null).show();}
+ @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else new AlertDialog.Builder(this).setTitle("Fechar MetaGo?").setMessage("Seus registros salvos continuarão neste celular.").setPositiveButton("Fechar",(d,w)->finish()).setNegativeButton("Continuar",null).show();}
  @Override protected void onPause(){super.onPause();if(web!=null)web.onPause();}
  @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
- @Override protected void onDestroy(){if(pendingFiles!=null)pendingFiles.onReceiveValue(null);if(web!=null){web.removeJavascriptInterface("RotaGoNative");web.destroy();}backupToSave=null;super.onDestroy();}
+ @Override protected void onDestroy(){if(pendingFiles!=null)pendingFiles.onReceiveValue(null);if(web!=null){web.removeJavascriptInterface("MetaGoNative");web.destroy();}backupToSave=null;super.onDestroy();}
 }

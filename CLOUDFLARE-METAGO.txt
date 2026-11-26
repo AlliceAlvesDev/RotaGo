@@ -1,0 +1,11 @@
+PUBLICAR METAGO NA SUA CONTA CLOUDFLARE
+
+1. Baixe o arquivo MetaGo-Cloudflare.zip.
+2. Entre em https://dash.cloudflare.com na sua conta.
+3. Abra Workers & Pages > Create application > Get started > Drag and drop your files.
+4. Escolha o nome metago (ou outro disponível), envie o ZIP e clique em Deploy site / Save and Deploy.
+5. Compartilhe a URL pages.dev retornada pela Cloudflare.
+
+O ZIP contém somente a página, o APK e os arquivos públicos de download. Não contém dados dos usuários nem chaves de assinatura.
+
+Para migrar seus dados: exporte o backup JSON no RotaGo e restaure no MetaGo. Os aplicativos são instalados separados.

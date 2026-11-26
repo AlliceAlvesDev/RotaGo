@@ -34,14 +34,14 @@ unsigned=build/'unsigned.apk';shutil.copy2(build/'resources.apk',unsigned)
 with zipfile.ZipFile(unsigned,'a',compression=zipfile.ZIP_DEFLATED) as z:
  for p in sorted((build/'dex').glob('*.dex')):z.write(p,p.name)
 run([tool/'zipalign','-P','16','-f','4',unsigned,build/'aligned.apk'])
-private=ROOT/'.signing';private.mkdir(mode=0o700,exist_ok=True);private.chmod(0o700);password=private/'password';keystore=private/'rotago-release.p12'
+private=ROOT/'.signing';private.mkdir(mode=0o700,exist_ok=True);private.chmod(0o700);password=private/'password';keystore=private/'metago-release.p12'
 if not password.exists():password.write_text(secrets.token_urlsafe(48));password.chmod(0o600)
 if not keystore.exists():
- env=os.environ.copy();env['ROTAGO_SIGN_PASS']=password.read_text();r=subprocess.run(['keytool','-genkeypair','-keystore',str(keystore),'-storetype','PKCS12','-alias','rotago-release','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=RotaGo, O=RotaGo, C=BR','-storepass:env','ROTAGO_SIGN_PASS','-keypass:env','ROTAGO_SIGN_PASS'],env=env,capture_output=True)
+ env=os.environ.copy();env['METAGO_SIGN_PASS']=password.read_text();r=subprocess.run(['keytool','-genkeypair','-keystore',str(keystore),'-storetype','PKCS12','-alias','metago-release','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=MetaGo, O=MetaGo, C=BR','-storepass:env','METAGO_SIGN_PASS','-keypass:env','METAGO_SIGN_PASS'],env=env,capture_output=True)
  if r.returncode:raise RuntimeError('Failed to create signing identity')
  keystore.chmod(0o600)
-release=ROOT/'release';release.mkdir(exist_ok=True);apk=release/'RotaGo-1.1.0.apk'
-run([tool/'apksigner','sign','--ks',keystore,'--ks-key-alias','rotago-release','--ks-pass','file:'+str(password),'--out',apk,build/'aligned.apk'])
+release=ROOT/'release';release.mkdir(exist_ok=True);apk=release/'MetaGo-1.0.0.apk'
+run([tool/'apksigner','sign','--ks',keystore,'--ks-key-alias','metago-release','--ks-pass','file:'+str(password),'--out',apk,build/'aligned.apk'])
 run([tool/'apksigner','verify','--verbose',apk]);run([tool/'zipalign','-c','-P','16','4',apk])
 (release/'SHA256SUMS.txt').write_text(hashlib.sha256(apk.read_bytes()).hexdigest()+'  '+apk.name+'\n')
 print('APK ready:',apk)

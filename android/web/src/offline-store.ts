@@ -1,5 +1,5 @@
 /** Device-only storage. No network, remote database or hosted account is used. */
-export const STORAGE_KEY = 'rotago-android:records:v1';
+export const STORAGE_KEY = 'metago-android:records:v1';
 type Row = Record<string, any>;
 export type LocalDatabase = {sessions:Row[];goals:Row[];settings:Row;plans:Row[];planItems:Row[];planDaysOff:Row[];adjustments:Row[]};
 export function emptyDatabase():LocalDatabase{return {sessions:[],goals:[],settings:{id:1,automatic_reserves:0,maintenance_percent:10,investment_percent:10},plans:[],planItems:[],planDaysOff:[],adjustments:[]}};
@@ -24,8 +24,8 @@ export function validateDatabase(x:any):LocalDatabase{
  const planIds=new Set(db.plans.map(r=>r.id));for(const r of db.planItems){check(planIds.has(r.plan_id)&&validDate(r.due_date),'Conta inválida.');name(r.description);number(r.amount_cents);number(r.reserved_cents);check(r.reserved_cents<=r.amount_cents,'Reserva maior que a conta.')}for(const r of db.planDaysOff)check(planIds.has(r.plan_id)&&validDate(r.off_date),'Folga inválida.');
  return db;
 }
-export function exportBackup(){return JSON.stringify({app:'RotaGo Android',schemaVersion:2,exportedAt:new Date().toISOString(),database:readDatabase(),theme:localStorage.getItem('rotago-theme')||'dark'},null,2)}
-export function restoreBackup(text:string){check(text.length<20*1024*1024,'O backup é muito grande.');const payload=JSON.parse(text);check(payload.app==='RotaGo Android'&&[1,2].includes(payload.schemaVersion),'Escolha um backup do aplicativo RotaGo Android.');const db=validateDatabase(payload.database);saveDatabase(db);if(['light','dark'].includes(payload.theme))localStorage.setItem('rotago-theme',payload.theme)}
+export function exportBackup(){return JSON.stringify({app:'MetaGo Android',schemaVersion:2,exportedAt:new Date().toISOString(),database:readDatabase(),theme:localStorage.getItem('metago-theme')||'dark'},null,2)}
+export function restoreBackup(text:string){check(text.length<20*1024*1024,'O backup é muito grande.');const payload=JSON.parse(text);check(['MetaGo Android','RotaGo Android'].includes(payload.app)&&[1,2].includes(payload.schemaVersion),'Escolha um backup do MetaGo ou do RotaGo Android.');const db=validateDatabase(payload.database);saveDatabase(db);if(['light','dark'].includes(payload.theme))localStorage.setItem('metago-theme',payload.theme)}
 export async function offlineRequest(url:string,init:RequestInit={}):Promise<Response>{
  try{
   const parsed=new URL(url,'https://appassets.androidplatform.net');check(parsed.origin==='https://appassets.androidplatform.net'&&parsed.pathname==='/api/rotas','O aplicativo funciona somente com dados locais.');const db=readDatabase(),method=init.method||'GET',now=new Date().toISOString();
