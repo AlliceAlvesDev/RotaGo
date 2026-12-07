@@ -9,3 +9,9 @@ PUBLICAR METAGO NA SUA CONTA CLOUDFLARE
 O ZIP contém somente a página, o APK e os arquivos públicos de download. Não contém dados dos usuários nem chaves de assinatura.
 
 Para migrar seus dados: exporte o backup JSON no RotaGo e restaure no MetaGo. Os aplicativos são instalados separados.
+
+MODO WEB
+A página oferece Usar no navegador e Baixar Android. O modo web abre na própria URL, sem redirecionar para outro site. Os dados permanecem no navegador. Use o backup JSON para levar registros entre navegador e APK. O cache permite reabrir após o primeiro acesso; limpar dados do navegador pode apagar os registros.
+
+ATUALIZAR A VERSÃO WEB
+Depois de alterar o app em android/web/src, instale as dependências em android/web e execute python3 scripts/build-metago-web.py na raiz. O script atualiza cloudflare-metago/ e o ZIP. No Cloudflare, mantenha a raiz cloudflare-metago, build vazio e saída . para publicar os arquivos já compilados.

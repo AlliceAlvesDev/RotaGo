@@ -29,3 +29,10 @@ A pasta `cloudflare-metago/` na raiz do repositório contém a página e o APK, 
 ## Verificação
 
 Os testes cobrem cálculos, persistência, saldo por categoria, importação de backups antigos e isolamento das instalações. Compilação, alinhamento e assinatura do APK verificados. Ainda não validado em aparelho Android físico.
+
+
+## Usar no navegador
+
+A página Cloudflare oferece a escolha entre navegador e APK. O modo navegador substitui a página de escolha no mesmo endereço. Dados ficam locais ao perfil do navegador e não sincronizam automaticamente com Android. Os backups JSON são compatíveis entre os modos. A versão web inclui cache para reabertura offline após o primeiro acesso.
+
+Para atualizar os arquivos estáticos de publicação, instale as dependências em android/web e execute `python3 scripts/build-metago-web.py` na raiz do repositório. O APK existente é preservado.

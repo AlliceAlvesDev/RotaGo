@@ -9,3 +9,5 @@ web/dist/
 !native/res/drawable/*.png
 !web/public/*.png
 *.log
+
+web/browser-dist/
